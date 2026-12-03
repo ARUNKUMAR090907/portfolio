@@ -77,7 +77,7 @@ export function Experience() {
                   </div>
                 </div>
 
-                <ul className="mt-6 grid gap-3 sm:grid-cols-1 md:grid-cols-3">
+                <ul className="mt-6 grid gap-3 sm:grid-cols-1 md:grid-cols-2">
                   {item.highlights.map((highlight, hIdx) => (
                     <motion.li
                       key={highlight}

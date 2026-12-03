@@ -6,29 +6,30 @@ export const PORTFOLIO = {
   },
   identity: {
     name: "Arunkumar M",
-    role: "AI & Data Science Undergraduate | Software Developer | Creative Technologist",
-    location: "Chennai, Tamil Nadu, India",
-    status: "Open to Software & AI Engineering Opportunities",
-    headline: "Building Digital Experiences at the Intersection of Engineering & Imagination.",
+    role: "B.Tech Artificial Intelligence & Data Science | AI Creator + Developer",
+    location: "Tiruttani, Tamil Nadu, India",
+    status: "Seeking a Software Development Internship",
+    headline:
+      "Building Digital Experiences at the Intersection of Engineering & Imagination.",
     subheadline:
-      "AI & Data Science undergraduate exploring software engineering, intelligent systems and immersive web experiences.",
+      "AI & Data Science undergraduate and Smart India Hackathon 2026 (Internal) winner, building full-stack web apps and AI prototypes with React.js, Node.js, MongoDB and Python.",
     tagline:
-      "Engineering intelligent systems and immersive 3D web experiences from Chennai, India.",
+      "Building full-stack web applications and AI prototypes from Tamil Nadu, India.",
   },
   links: {
-    portfolio: "https://sparkvr2.onrender.com",
+    portfolio: "https://arunkumar-portfolio-mu.vercel.app",
     github: "https://github.com/ARUNKUMAR090907",
     linkedin: "https://www.linkedin.com/in/arunkumar-m-505418383",
-    email: "ark09092007@gmail.com",
+    email: "arunkumar.m@example.com",
     emailIsPlaceholder: true,
     phone: "+91 8925100859",
   },
   about: {
     title: "Beyond the Code.",
     paragraphs: [
-      "I am Arunkumar M, an Artificial Intelligence and Data Science undergraduate at Rajalakshmi Institute of Technology, Chennai.",
-      "I enjoy building practical digital products, experimenting with modern frontend technologies and exploring the intersection of software engineering and artificial intelligence.",
-      "My interests include interactive web development, AI-powered applications, product engineering and solving real-world problems through technology.",
+      "I am Arunkumar M, a Bachelor of Technology (B.Tech) undergraduate in Artificial Intelligence & Data Science at Rajalakshmi Institute of Technology, Chennai, based in Tiruttani, Tamil Nadu.",
+      "I am a Smart India Hackathon 2026 (Internal Round) winner with Team RIT-ATLANTIS, building full-stack web applications and AI prototypes with React.js, Node.js, MongoDB, and Python.",
+      "Currently seeking a Software Development Internship where I can contribute to production web engineering, backend APIs, and intelligent systems.",
     ],
     interests: [
       "Full-Stack Development",
@@ -41,50 +42,55 @@ export const PORTFOLIO = {
     ],
     timeline: [
       {
-        period: "2026 — Present",
-        title: "B.Tech in AI & Data Science",
+        period: "Present — 2029",
+        title: "B.Tech in Artificial Intelligence & Data Science",
         subtitle: "Rajalakshmi Institute of Technology, Chennai",
-        detail: "Pursuing undergraduate studies focused on AI, data science, and software systems.",
+        detail:
+          "Pursuing undergraduate studies in AI, data science, full-stack web development, and database systems.",
       },
       {
         period: "2026",
-        title: "Smart India Hackathon 2026 — Internal Winner",
+        title: "Smart India Hackathon 2026 — Internal Round Winner",
         subtitle: "Team RIT-ATLANTIS",
-        detail: "Contributed to AI-powered government scheme portal design and database architecture.",
+        detail:
+          "Contributed to the AI-based government scheme portal design and database architecture.",
       },
       {
         period: "Apr 2026 – May 2026",
         title: "Internship Trainee — EDII-TN",
-        subtitle: "MSME, Government of Tamil Nadu",
-        detail: "Supported MSME initiatives and executed structured technical tasks in Guindy, Chennai.",
+        subtitle: "Dept. of MSME, Govt. of Tamil Nadu",
+        detail:
+          "Completed a state government internship supporting MSME initiatives and executing structured technical tasks.",
       },
     ],
   },
   experience: [
     {
-      organization: "Entrepreneurship Development and Innovation Institute, Tamil Nadu (EDII-TN)",
-      department: "MSME, Government of Tamil Nadu",
-      location: "Guindy, Chennai, Tamil Nadu",
+      organization:
+        "Entrepreneurship Development & Innovation Institute (EDII-TN)",
+      department: "Dept. of MSME, Govt. of Tamil Nadu",
+      location: "Chennai, Tamil Nadu",
       position: "Internship Trainee",
       duration: "April 2026 – May 2026",
       highlights: [
-        "Participated in a government-associated internship.",
-        "Supported MSME initiatives.",
-        "Executed structured technical tasks according to institutional processes and guidelines.",
+        "Completed a state government internship supporting MSME initiatives under the Government of Tamil Nadu.",
+        "Executed structured technical tasks to strict institutional standards, following defined processes and guidelines.",
       ],
     },
   ],
   achievement: {
     event: "SMART INDIA HACKATHON 2026",
-    title: "INTERNAL HACKATHON WINNER",
+    title: "INTERNAL ROUND WINNER",
     team: "RIT-ATLANTIS",
     contribution:
-      "Contributed to AI-powered government scheme portal design and database architecture.",
-    scopeNote: "Institutional internal hackathon selection — Rajalakshmi Institute of Technology.",
+      "Contributed to the AI-based government scheme portal design and database architecture.",
+    scopeNote:
+      "Winner — Smart India Hackathon 2026 (Internal Round) at Rajalakshmi Institute of Technology.",
   },
   education: {
     institution: "Rajalakshmi Institute of Technology",
-    degree: "B.Tech — Artificial Intelligence and Data Science",
+    degree:
+      "Bachelor of Technology (B.Tech) in Artificial Intelligence & Data Science",
     location: "Chennai, Tamil Nadu",
     expectedGraduation: "2029",
     coursework: [

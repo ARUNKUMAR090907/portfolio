@@ -4,7 +4,14 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Send, CheckCircle2, AlertCircle, Loader2, Mail } from "lucide-react";
+import {
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  Mail,
+  ExternalLink,
+} from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -19,7 +26,10 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "submitting" | "ready" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "sent" | "fallback" | "error"
+  >("idle");
+  const [feedback, setFeedback] = useState<string>("");
   const [mailtoUrl, setMailtoUrl] = useState<string | null>(null);
 
   const {
@@ -33,23 +43,59 @@ export function ContactForm() {
 
   const onSubmit = async (data: ContactFormValues) => {
     setStatus("submitting");
+    setFeedback("");
+
+    const subjectEncoded = encodeURIComponent(`[Portfolio] ${data.subject}`);
+    const bodyEncoded = encodeURIComponent(
+      `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
+    );
+    const fallbackUrl = `mailto:${PORTFOLIO.links.email}?subject=${subjectEncoded}&body=${bodyEncoded}`;
+    setMailtoUrl(fallbackUrl);
+
     try {
-      const subjectEncoded = encodeURIComponent(`[Portfolio] ${data.subject}`);
-      const bodyEncoded = encodeURIComponent(
-        `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = (await response.json()) as {
+        ok?: boolean;
+        mode?: string;
+        message?: string;
+      };
+
+      if (response.ok && result.ok) {
+        setStatus("sent");
+        setFeedback(
+          result.message || "Your message has been sent successfully."
+        );
+        reset();
+        return;
+      }
+
+      if (result.mode === "unconfigured") {
+        setStatus("fallback");
+        setFeedback(
+          result.message ||
+            "Server email key is not configured yet. Click below to send via your email app."
+        );
+        return;
+      }
+
+      setStatus("error");
+      setFeedback(
+        result.message || "Could not send message. You can use the email client fallback."
       );
-      const url = `mailto:${PORTFOLIO.links.email}?subject=${subjectEncoded}&body=${bodyEncoded}`;
-      setMailtoUrl(url);
-      setStatus("ready");
-      window.location.assign(url);
-      reset();
     } catch {
       setStatus("error");
+      setFeedback(
+        "Network error while reaching the contact endpoint. Use the email app fallback below."
+      );
     }
   };
 
   const inputBase =
-    "w-full rounded-xl border bg-slate-950/75 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:border-cyan-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-cyan-400/20";
+    "w-full rounded-xl border bg-slate-950/75 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/20";
 
   return (
     <form
@@ -57,23 +103,23 @@ export function ContactForm() {
       noValidate
       className="glass-panel rounded-3xl p-6 sm:p-8"
     >
-      <div className="mb-6 flex items-center justify-between border-b border-slate-800/80 pb-4">
+      <div className="mb-6 flex items-center justify-between border-b border-slate-700/60 pb-4">
         <div>
           <h3 className="font-display text-xl font-semibold text-white">
             Send a Message
           </h3>
-          <p className="mt-1 text-xs text-slate-400">
-            Frontend-only form — opens a pre-filled draft in your email client.
+          <p className="mt-1 text-xs text-slate-300/80">
+            Submits directly via the portfolio contact API with email client fallback.
           </p>
         </div>
-        <Mail className="h-5 w-5 text-cyan-300" aria-hidden="true" />
+        <Mail className="h-5 w-5 text-sky-300" aria-hidden="true" />
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="contact-name"
-            className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-300"
+            className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-200"
           >
             Name
           </label>
@@ -85,7 +131,7 @@ export function ContactForm() {
             aria-invalid={Boolean(errors.name)}
             className={cn(
               inputBase,
-              errors.name ? "border-rose-400/70" : "border-slate-800"
+              errors.name ? "border-rose-400/70" : "border-slate-700/80"
             )}
             {...register("name")}
           />
@@ -99,7 +145,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-300"
+            className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-200"
           >
             Email
           </label>
@@ -111,7 +157,7 @@ export function ContactForm() {
             aria-invalid={Boolean(errors.email)}
             className={cn(
               inputBase,
-              errors.email ? "border-rose-400/70" : "border-slate-800"
+              errors.email ? "border-rose-400/70" : "border-slate-700/80"
             )}
             {...register("email")}
           />
@@ -126,7 +172,7 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="contact-subject"
-          className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-300"
+          className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-200"
         >
           Subject
         </label>
@@ -137,7 +183,7 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.subject)}
           className={cn(
             inputBase,
-            errors.subject ? "border-rose-400/70" : "border-slate-800"
+            errors.subject ? "border-rose-400/70" : "border-slate-700/80"
           )}
           {...register("subject")}
         />
@@ -151,7 +197,7 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="contact-message"
-          className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-300"
+          className="mb-2 block font-mono-tech text-xs uppercase tracking-wider text-slate-200"
         >
           Message
         </label>
@@ -163,7 +209,7 @@ export function ContactForm() {
           className={cn(
             inputBase,
             "resize-y",
-            errors.message ? "border-rose-400/70" : "border-slate-800"
+            errors.message ? "border-rose-400/70" : "border-slate-700/80"
           )}
           {...register("message")}
         />
@@ -179,44 +225,55 @@ export function ContactForm() {
           {status === "submitting" ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Preparing Draft...</span>
+              <span>Sending Message...</span>
             </>
           ) : (
             <>
               <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Compose Email</span>
+              <span>Send Message</span>
             </>
           )}
         </Button>
 
-        {PORTFOLIO.links.emailIsPlaceholder ? (
-          <span className="font-mono-tech text-[11px] text-slate-400">
-            Placeholder email configured ({PORTFOLIO.links.email})
-          </span>
+        {mailtoUrl ? (
+          <a
+            href={mailtoUrl}
+            className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-200"
+          >
+            <span>Open in Email App</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         ) : null}
       </div>
 
-      {status === "ready" && mailtoUrl ? (
+      {status === "sent" ? (
         <div
           role="status"
-          className="mt-5 flex items-start gap-3 rounded-2xl border border-cyan-400/35 bg-cyan-400/10 p-4 text-xs leading-relaxed text-cyan-100"
+          className="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-400/10 p-4 text-xs leading-relaxed text-emerald-100"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
-          <div>
-            <p className="font-medium">
-              Email draft prepared for your mail client.
-            </p>
-            <p className="mt-1 text-cyan-200/80">
-              If your email app did not open automatically,{" "}
-              <a
-                href={mailtoUrl}
-                className="underline decoration-cyan-300 underline-offset-4 hover:text-white"
-              >
-                click here to open the draft
-              </a>
-              .
-            </p>
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+          <p>{feedback}</p>
+        </div>
+      ) : null}
+
+      {status === "fallback" ? (
+        <div
+          role="status"
+          className="mt-5 flex flex-col gap-3 rounded-2xl border border-sky-400/35 bg-sky-400/10 p-4 text-xs leading-relaxed text-sky-100 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-start gap-3">
+            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
+            <p>{feedback}</p>
           </div>
+          {mailtoUrl ? (
+            <a
+              href={mailtoUrl}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-sky-400 px-4 py-2 font-semibold text-slate-950 transition-colors hover:bg-sky-300"
+            >
+              <span>Send via Email App</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
       ) : null}
 
@@ -226,9 +283,7 @@ export function ContactForm() {
           className="mt-5 flex items-start gap-3 rounded-2xl border border-rose-400/35 bg-rose-400/10 p-4 text-xs text-rose-200"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
-          <p>
-            Unable to launch your email client. Please reach out via LinkedIn or GitHub.
-          </p>
+          <p>{feedback}</p>
         </div>
       ) : null}
     </form>

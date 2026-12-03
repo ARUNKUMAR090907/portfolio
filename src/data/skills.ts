@@ -25,7 +25,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const SKILLS: SkillItem[] = [
   // PROGRAMMING
   {
-    name: "JavaScript",
+    name: "JavaScript (ES6+)",
     category: "PROGRAMMING",
     description: "Core language for interactive web interfaces, asynchronous logic, and full-stack apps.",
     code: "JS",

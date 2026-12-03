@@ -1,12 +1,12 @@
-export const SITE_URL = "https://sparkvr2.onrender.com";
+export const SITE_URL = "https://arunkumar-portfolio-mu.vercel.app";
 
 export const THEME_COLORS = {
-  bgPrimary: "#06080c",
-  bgSecondary: "#0a101b",
-  bgElevated: "#0e1624",
-  cyan: "#22d3ee",
+  bgPrimary: "#0d1422",
+  bgSecondary: "#10192b",
+  bgElevated: "#172338",
+  cyan: "#38bdf8",
   ice: "#7dd3fc",
   silver: "#cbd5e1",
-  muted: "#7c8ba1",
-  border: "rgba(148, 163, 184, 0.14)",
+  muted: "#9fb0c7",
+  border: "rgba(148, 163, 184, 0.22)",
 } as const;
